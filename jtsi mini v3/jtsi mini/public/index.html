@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اتاق</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ─── MAIN VIEWER ─── -->
+  <div id="mainViewer">
+
+    <!-- نمایش اصلی -->
+    <div id="streamWrapper">
+      <video id="mainVideo" autoplay playsinline></video>
+      <div id="namePlaceholder" class="hidden">
+        <span id="placeholderName"></span>
+      </div>
+
+      <!-- دکمه fullscreen -->
+      <button id="fullscreenBtn" title="تمام صفحه">⛶</button>
+    </div>
+
+    <!-- فلش چپ -->
+    <button id="prevBtn" class="nav-btn" title="قبلی">&#8249;</button>
+
+    <!-- فلش راست -->
+    <button id="nextBtn" class="nav-btn" title="بعدی">&#8250;</button>
+
+    <!-- نوار پایین - کنترل ها -->
+    <div id="controls">
+      <button id="muteBtn">🎙️ میکروفون</button>
+      <button id="screenBtn">🖥️ اشتراک صفحه</button>
+      <button id="chatToggleBtn">💬 چت</button>
+    </div>
+
+    <!-- نشانگر کاربر فعلی -->
+    <div id="peerIndicator"></div>
+
+  </div>
+
+  <!-- ─── CHAT PANEL ─── -->
+  <div id="chatPanel" class="closed">
+    <div id="chatHeader">
+      <span>💬 چت</span>
+      <button id="chatCloseBtn">✕</button>
+    </div>
+    <div id="messages"></div>
+    <div id="chatInput">
+      <input id="msgBox" type="text" placeholder="پیام بنویس...">
+      <button id="sendBtn">ارسال</button>
+    </div>
+  </div>
+
+  <!-- audio های remote اینجا ذخیره میشن (مخفی) -->
+  <div id="audioContainer" style="display:none"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

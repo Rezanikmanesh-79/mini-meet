@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="room-container">
+    <aside class="sidebar">
+      <h3>Participants</h3>
+      <ul id="userList"></ul>
+      <button id="muteBtn" class="mute-btn">🔇 روشن کردن میکروفون</button>
+    </aside>
+    <main class="main-content">
+      <div class="chat-box">
+        <div id="messages"></div>
+      </div>
+      <div class="input-box">
+        <input type="text" id="messageInput" placeholder="Type a message...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </main>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

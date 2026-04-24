@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ویدیو کنفرانس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ─── LOBBY ─── -->
+  <div id="lobby">
+    <div id="lobbyCard">
+
+      <div id="lobbyLogo">🎥</div>
+      <h1 id="lobbyTitle">ویدیو کنفرانس</h1>
+      <p id="lobbySubtitle">برای شروع اطلاعات زیر را وارد کنید</p>
+
+      <div class="input-group">
+        <label for="usernameInput">نام شما</label>
+        <input
+          id="usernameInput"
+          type="text"
+          placeholder="مثلاً: علی رضایی"
+          maxlength="32"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="input-group">
+        <label for="roomInput">نام اتاق</label>
+        <div id="roomInputWrapper">
+          <input
+            id="roomInput"
+            type="text"
+            placeholder="مثلاً: meeting-1"
+            maxlength="32"
+            autocomplete="off"
+          >
+          <button id="randomRoomBtn" title="اتاق تصادفی">🎲</button>
+        </div>
+      </div>
+
+      <div id="lobbyError"></div>
+
+      <button id="joinBtn">ورود به اتاق ←</button>
+
+      <p id="lobbyHint">اگه اتاق وجود نداشته باشه، ساخته میشه</p>
+
+    </div>
+  </div>
+
+  <!-- ─── ROOM ─── -->
+  <div id="room" class="hidden">
+
+    <!-- نوار بالا -->
+    <div id="topBar">
+      <div id="roomInfo">
+        <span id="roomName"></span>
+      </div>
+      <div id="userInfo">
+        <span id="selfName"></span>
+      </div>
+    </div>
+
+    <!-- MAIN VIEWER -->
+    <div id="mainViewer">
+
+      <div id="streamWrapper">
+        <video id="mainVideo" autoplay playsinline></video>
+        <div id="namePlaceholder" class="hidden">
+          <span id="placeholderName"></span>
+        </div>
+        <button id="fullscreenBtn" title="تمام صفحه">⛶</button>
+      </div>
+
+      <button id="prevBtn" class="nav-btn">&#8249;</button>
+      <button id="nextBtn" class="nav-btn">&#8250;</button>
+
+      <div id="controls">
+        <button id="muteBtn">🎙️ میکروفون</button>
+        <button id="screenBtn">🖥️ اشتراک صفحه</button>
+        <button id="chatToggleBtn">💬 چت</button>
+        <button id="leaveBtn">🚪 خروج</button>
+      </div>
+
+      <div id="peerIndicator"></div>
+
+    </div>
+
+    <!-- CHAT PANEL -->
+    <div id="chatPanel" class="closed">
+      <div id="chatHeader">
+        <span>💬 چت</span>
+        <button id="chatCloseBtn">✕</button>
+      </div>
+      <div id="messages"></div>
+      <div id="chatInput">
+        <input id="msgBox" type="text" placeholder="پیام بنویس...">
+        <button id="sendBtn">ارسال</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- audio های مخفی -->
+  <div id="audioContainer" style="display:none"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

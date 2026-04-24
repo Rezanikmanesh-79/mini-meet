@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Join Room</h1>
+    <p id="roomName"></p>
+    <div class="form-box">
+      <input type="text" id="usernameInput" placeholder="Enter your name">
+      <button id="joinBtn">Join</button>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const room = params.get('room');
+    document.getElementById('roomName').textContent = `Room: ${room}`;
+    
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const username = document.getElementById('usernameInput').value.trim();
+      if (username) location.href = `room.html?room=${encodeURIComponent(room)}&username=${encodeURIComponent(username)}`;
+    });
+  </script>
+</body>
+</html>

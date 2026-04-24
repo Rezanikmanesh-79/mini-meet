@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Join</title>
+</head>
+
+<body>
+
+<h2>Join Room</h2>
+
+<input id="name" placeholder="name">
+<input id="room" placeholder="room id">
+
+<button onclick="join()">Join</button>
+
+<script>
+function join(){
+const name=document.getElementById("name").value
+const room=document.getElementById("room").value
+location=`room.html?room=${room}&username=${name}`
+}
+</script>
+
+</body>
+</html>

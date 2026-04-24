@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Voice Chat</h1>
+    <div class="form-box">
+      <input type="text" id="roomInput" placeholder="Enter room name">
+      <button id="joinBtn">Continue</button>
+    </div><script>
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const room = document.getElementById('roomInput').value.trim();
+      if (room) location.href = `join.html?room=${encodeURIComponent(room)}`;
+    });
+  </script>
+</body>
+</html>
